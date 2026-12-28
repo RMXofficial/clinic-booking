@@ -1,0 +1,33 @@
+.gitignore
+  s_39b383e77dd983::t_2abad5b58e2b7d 1-10
+CLAUDE.md
+  s_39b383e77dd983::t_244cfdefdfb011 1-34
+LICENSE
+  s_39b383e77dd983::t_cdf69fb390bc7d 1-21
+README.md
+  s_39b383e77dd983::t_db2e19ca310248 1-5
+docs/spec/01-prd.md
+  s_39b383e77dd983::t_a548c4be80c720 1-36
+docs/spec/02-data-model.md
+  s_39b383e77dd983::t_98212c0bb4487f 1-118
+docs/spec/03-api.md
+  s_39b383e77dd983::t_4f5b8b27943df4 1-62
+docs/spec/04-tasks.md
+  s_39b383e77dd983::t_45a38b6ef03db4 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "56e2092c57d2d6107956a2853f16e84ae78e3fdf",
+  "prompts": {},
+  "sessions": {
+    "s_39b383e77dd983": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7bd943be-7fab-45c3-8a0b-db9d6b6aa540",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Boris Goshevski <94558903+RMXofficial@users.noreply.github.com>"
+    }
+  }
+}
