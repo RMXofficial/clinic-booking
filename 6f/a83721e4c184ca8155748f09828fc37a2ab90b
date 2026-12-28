@@ -1,0 +1,29 @@
+phase1-todo/README.md
+  s_39b383e77dd983::t_309139e0f550f9 1-15
+phase1-todo/app.js
+  s_39b383e77dd983::t_6ae0105c4d8a68 1-70
+phase1-todo/index.html
+  s_39b383e77dd983::t_5d1409858a4f7a 1-36
+phase1-todo/style.css
+  s_39b383e77dd983::t_53a1e6935313ae 1-114
+phase1-todo/todo.js
+  s_39b383e77dd983::t_ad921ead5931ec 1-51
+phase1-todo/todo.test.mjs
+  s_39b383e77dd983::t_fcca90788cb18d 1-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6fa83721e4c184ca8155748f09828fc37a2ab90b",
+  "prompts": {},
+  "sessions": {
+    "s_39b383e77dd983": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7bd943be-7fab-45c3-8a0b-db9d6b6aa540",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Boris Goshevski <94558903+RMXofficial@users.noreply.github.com>"
+    }
+  }
+}
