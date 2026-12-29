@@ -1,0 +1,55 @@
+# The whole stack for this machine, with demo data. Needs four secrets; see docs/operations.md.
+name: clinic-booking
+
+x-secrets:
+  app-database: &app-database postgres://clinic_app:${APP_DB_PASSWORD:?}@db:5432/clinic
+  admin-database: &admin-database postgres://postgres:${ADMIN_DB_PASSWORD:?}@db:5432/clinic
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: ${ADMIN_DB_PASSWORD:?}
+      POSTGRES_DB: clinic
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "clinic"]
+      interval: 2s
+      retries: 30
+
+  setup:
+    build: { context: ., target: tools }
+    command: ["sh", "-c", "node scripts/migrate.ts && node scripts/seed.ts"]
+    environment:
+      DATABASE_URL: *app-database
+      DATABASE_ADMIN_URL: *admin-database
+    depends_on:
+      db: { condition: service_healthy }
+
+  provider:
+    build: { context: ., target: tools }
+    command: ["node", "fake-provider/server.ts"]
+    init: true
+    environment:
+      LISTEN_HOST: 0.0.0.0
+      PAYMENT_PUBLIC_URL: http://127.0.0.1:4341
+      PAYMENT_WEBHOOK_URL: http://app:4340/api/webhooks/payments
+      PAYMENT_API_KEY: ${PAYMENT_API_KEY:?}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?}
+    ports: ["127.0.0.1:4341:4341"]
+
+  app:
+    build: { context: ., target: app }
+    environment:
+      APP_ORIGIN: http://127.0.0.1:4340
+      DATABASE_URL: *app-database
+      PAYMENT_PROVIDER_URL: http://provider:4341
+      PAYMENT_API_KEY: ${PAYMENT_API_KEY:?}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?}
+    ports: ["127.0.0.1:4340:4340"]
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+volumes:
+  database:
