@@ -11,14 +11,16 @@ JSON under `/api`. Errors are `{ "error": { "code", "message", "fields?" }, "req
 | 5 | `GET /doctors` | anyone | 200 | |
 | 6 | `GET /doctors/:id/slots?date=YYYY-MM-DD` | anyone | 200 | 404 |
 | 7 | `GET /doctors/:id/working-hours` | anyone | 200 | 404 |
-| 8 | `PUT /doctors/:id/working-hours` `{hours: [{weekday, startMinute, endMinute}]}` | admin | 200 `{hours, outsideHours}` | 404, 422 on overlap |
-| 9 | `POST /appointments` `{doctorId, startsAt, reason}` | patient | 201 | 409 `slot_taken`, 409 `patient_busy`, 422 `not_a_slot` |
-| 10 | `GET /appointments` | signed in | 200, scoped by role | |
+| 8 | `PUT /doctors/:id/working-hours` `{hours: [{weekday, startMinute, endMinute}]}` | admin | 200 `{hours, outsideHours}` | 404, 409 `changed_meanwhile`, 422 on overlap |
+| 9 | `POST /appointments` `{doctorId, startsAt, reason}` | patient | 201 | 404, 409 `slot_taken`, 409 `patient_busy`, 422 `not_a_slot` |
+| 10 | `GET /appointments?from=&to=` (optional dates) | signed in | 200, scoped by role | |
 | 11 | `GET /appointments/:id` | owner, its doctor, admin | 200 | 404 for anyone else |
 | 12 | `POST /appointments/:id/cancel` | owner, admin | 200 | 404, 409 `not_cancellable` |
 | 13 | `POST /appointments/:id/payment` | owner | 200 `{checkoutUrl}` | 404, 409 `not_payable`, 502 `provider_unavailable` |
-| 14 | `POST /webhooks/payments` | provider | 200 `{duplicate}` | 400 `bad_signature` |
+| 14 | `POST /webhooks/payments` | provider | 200 `{duplicate}` | 400 `bad_signature`, 422 `mismatch` |
 | 15 | `GET /health` | anyone | 200 or 503 | |
+
+An appointment's `status` is `pending_payment`, `confirmed`, `cancelled` or `expired` (an unpaid hold that ran out and is not cleaned up yet).
 
 ## Common errors
 

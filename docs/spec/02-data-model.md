@@ -62,7 +62,6 @@ erDiagram
     uuid appointment_id FK
     int amount_cents
     text status "pending, paid, failed, refund_due"
-    text checkout_url
   }
   webhook_events {
     text id PK "provider's event id"
@@ -105,9 +104,9 @@ The web app connects as `clinic_app`, which owns nothing and cannot bypass the p
 | appointments | read own, insert own unpaid, set own to cancelled | read own | read, cancel | read, update |
 | payments | read own, insert own pending | - | read | read, update |
 | webhook_events | - | - | - | all |
-| audit_log | insert | insert | insert, read | insert |
+| audit_log | insert | insert | insert | insert |
 
-`system` is used only for sign-in, registration, sessions and the webhook. Two functions run with the owner's rights: `busy_ranges` returns occupied times without saying whose, and `release_expired_holds` cancels expired holds.
+The audit log has no reader in the app; the owner reads it with SQL. `system` is used only for sign-in, registration, sessions, the signed-in user's own profile and the webhook. Two functions run with the owner's rights: `busy_ranges` returns occupied times without saying whose, and `release_expired_holds` cancels expired holds.
 
 This protects against a forgotten `WHERE` in a query. It does not protect against someone who fully controls the web server, who could set any role.
 
