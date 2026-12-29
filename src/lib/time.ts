@@ -86,11 +86,3 @@ export function isInsideHours(range: Range, hours: Hours[]): boolean {
 export const formatTime = (instant: Date) => inZone(instant).toFormat("HH:mm");
 export const formatDay = (instant: Date) => inZone(instant).toFormat("cccc d LLLL yyyy");
 export const formatDate = (date: string, format: string) => mustParseDay(date).setLocale("en-GB").toFormat(format);
-
-export const minutesToClock = (minutes: number) =>
-  `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-
-export function clockToMinutes(clock: string): number {
-  const [hours = 0, minutes = 0] = clock.split(":").map(Number);
-  return hours * 60 + minutes;
-}

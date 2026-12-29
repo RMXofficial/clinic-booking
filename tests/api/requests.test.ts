@@ -103,8 +103,9 @@ describe("failures and logging", () => {
 
   test("logs hold no e-mail, password or token", async () => {
     const written: string[] = [];
-    const capture = (chunk: string | Uint8Array) => (written.push(String(chunk)), true);
-    const spies = [process.stdout, process.stderr].map((stream) => vi.spyOn(stream, "write").mockImplementation(capture));
+    const spies = (["log", "error"] as const).map((method) =>
+      vi.spyOn(console, method).mockImplementation((line: string) => void written.push(line)),
+    );
     const patient = await newPatient();
     await call("POST", "/api/auth/login", { body: { email: patient.email, password: "wrong password" } });
     spies.forEach((spy) => spy.mockRestore());

@@ -46,7 +46,8 @@ export function route<B>(
       if (!options.crossOrigin) assertSameOrigin(request);
       actor = await actorFromToken(sessionToken(request));
       assertRole(actor, options.roles);
-      const params = await context.params;
+      // Next gives undefined, whatever its types say, for a path without [parameters]
+      const params = ((await context.params) as Params | undefined) ?? {};
       if (params.id !== undefined && !z.uuid().safeParse(params.id).success) throw notFound();
       const body = (options.body ? await parseBody(request, options.body) : undefined) as B;
       const result = await handler({ request, actor: actor as never, body, params, query: searchParams });

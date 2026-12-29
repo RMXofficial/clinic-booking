@@ -3,7 +3,8 @@ type Level = "info" | "warn" | "error";
 /** One JSON object per line. Pass ids and codes only: no bodies, e-mails, names or reasons. */
 export function log(level: Level, event: string, fields: Record<string, unknown> = {}): void {
   const line = JSON.stringify({ time: new Date().toISOString(), level, event, ...fields });
-  (level === "error" ? process.stderr : process.stdout).write(`${line}\n`);
+  if (level === "error") console.error(line);
+  else console.log(line);
 }
 
 /** Type, code and stack of an error. PostgreSQL's "detail" is left out: it can quote row values. */

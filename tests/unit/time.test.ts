@@ -1,14 +1,13 @@
 import { describe, expect, test } from "vitest";
+import { clockToMinutes, minutesToClock } from "../../src/lib/clock.ts";
 import {
   addDays,
-  clockToMinutes,
   dayBounds,
   formatTime,
   freeSlots,
   isInsideHours,
   isValidDate,
   localDate,
-  minutesToClock,
   weekdayOf,
 } from "../../src/lib/time.ts";
 

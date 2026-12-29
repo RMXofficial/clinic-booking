@@ -1,0 +1,539 @@
+:root {
+  --ink: #17301f;
+  --quiet: #51655a;
+  --paper: #ffffff;
+  --mist: #eef4ef;
+  --line: #c3d1c7;
+  --control: #6e8476;
+  --green: #1f5c3a;
+  --lime: #d8e85a;
+  --red: #a3241f;
+  --radius: 0.5rem;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font: 1.0625rem/1.55 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+}
+
+h2 {
+  margin-top: 2.5rem;
+  font-size: 1.375rem;
+}
+
+p,
+ul,
+fieldset {
+  margin: 0.75rem 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--green);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid #c25e00;
+  outline-offset: 2px;
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+.error {
+  color: var(--red);
+}
+
+.error:empty,
+.success:empty {
+  margin: 0;
+}
+
+.success {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.empty {
+  padding: 1.25rem;
+  background: var(--mist);
+  border-radius: var(--radius);
+}
+
+.skip {
+  position: absolute;
+  left: -100vw;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+}
+
+.skip:focus {
+  left: 0;
+}
+
+/* Frame */
+
+.site-header,
+main,
+.site-footer {
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-header a,
+.site-header button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.brand {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand::before {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.5rem;
+  content: "";
+  background: var(--lime);
+  border: 2px solid var(--green);
+  border-radius: 0 100% 0 100%;
+}
+
+main {
+  flex: 1;
+  padding-block: 1.5rem 3rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+.site-footer {
+  font-size: 0.9375rem;
+  color: var(--quiet);
+  border-top: 1px solid var(--line);
+}
+
+/* Controls */
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--green);
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+}
+
+button:hover:not(:disabled),
+.button:hover {
+  background: #17462c;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+button.plain {
+  color: var(--green);
+  background: var(--paper);
+}
+
+button.danger {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+button.link {
+  padding: 0;
+  font-weight: 400;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+}
+
+button.plain:hover:not(:disabled),
+button.link:hover:not(:disabled) {
+  background: var(--mist);
+}
+
+button.danger:hover:not(:disabled) {
+  background: #7f1a16;
+}
+
+.field {
+  margin: 1.25rem 0;
+}
+
+.field label,
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.field p {
+  margin: 0;
+}
+
+input:not([type="radio"]),
+textarea {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.375rem;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.narrow {
+  max-width: 26rem;
+}
+
+/* Doctors */
+
+.intro {
+  max-width: 38rem;
+}
+
+.doctors {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.doctors li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.doctors h2 {
+  margin: 0;
+}
+
+.doctors p {
+  margin: 0.25rem 0 0;
+}
+
+/* The whole row leads to the doctor */
+.doctors h2 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.doctors li:hover {
+  background: var(--mist);
+}
+
+.next-free {
+  display: grid;
+  align-content: center;
+  min-width: 13rem;
+}
+
+.next-free strong {
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* Booking */
+
+.week {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+
+.week a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.week span {
+  font-weight: 600;
+}
+
+.booking > * + * {
+  margin-top: 1.75rem;
+}
+
+.days,
+.times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.times {
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  font-variant-numeric: tabular-nums;
+}
+
+/* The radio button stays in place for the keyboard and screen readers; its label is the control */
+.choice {
+  position: relative;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.choice > span {
+  display: block;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+}
+
+.choice strong {
+  display: block;
+}
+
+.choice small {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.choice input:hover:enabled:not(:checked) + span {
+  background: var(--mist);
+}
+
+.choice input:checked + span {
+  font-weight: 700;
+  background: var(--lime);
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.choice input:focus-visible + span {
+  outline: 3px solid #c25e00;
+  outline-offset: 2px;
+}
+
+.choice input:disabled {
+  cursor: not-allowed;
+}
+
+.choice input:disabled + span {
+  color: var(--quiet);
+  background: var(--mist);
+  border-color: transparent;
+}
+
+.confirm {
+  max-width: 32rem;
+}
+
+/* Visits */
+
+.visits {
+  border-top: 1px solid var(--line);
+}
+
+.visit {
+  display: grid;
+  grid-template-columns: 13rem 1fr auto;
+  gap: 0.5rem 1.5rem;
+  padding: 1.125rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.visit p {
+  margin: 0;
+}
+
+.when strong {
+  display: block;
+  font-size: 1.1875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.what {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.status::before {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.5rem;
+  content: "";
+  border: 2px solid var(--control);
+  border-radius: 50%;
+}
+
+.confirmed .status::before {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.pending_payment .status::before {
+  background: var(--lime);
+  border-color: var(--green);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  align-content: start;
+}
+
+.actions .error {
+  flex-basis: 100%;
+}
+
+.actions .error:empty {
+  display: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* Working hours */
+
+.hours fieldset {
+  padding: 1rem 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.hours legend {
+  float: left;
+  width: 9rem;
+}
+
+.hours fieldset > :not(legend) {
+  margin-block: 0 0.5rem;
+  margin-inline: 9rem 0;
+}
+
+.window {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+@media (max-width: 40rem) {
+  .visit {
+    grid-template-columns: 1fr;
+  }
+
+  .hours legend {
+    width: 100%;
+  }
+
+  .hours fieldset > :nth-child(2) {
+    clear: left;
+  }
+
+  .hours fieldset > :not(legend) {
+    margin-left: 0;
+  }
+}

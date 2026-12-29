@@ -59,7 +59,10 @@ export async function call(method: string, path: string, options: Options = {}):
       headers,
       ...(body === undefined ? {} : { body: typeof body === "string" ? body : JSON.stringify(body) }),
     });
-    const response = await handler(request, { params: Promise.resolve({ ...match.groups }) });
+    const response = await handler(request, {
+      // As Next does: undefined for a path without parameters
+      params: Promise.resolve((match.groups ? { ...match.groups } : undefined) as Record<string, string>),
+    });
     const text = await response.text();
     return { status: response.status, body: text ? JSON.parse(text) : null, headers: response.headers };
   }
