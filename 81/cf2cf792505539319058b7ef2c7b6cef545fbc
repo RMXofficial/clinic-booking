@@ -1,0 +1,85 @@
+src/app/admin/doctors/[id]/page.tsx
+  s_39b383e77dd983::t_20d25f185f0312 1-25
+src/app/admin/page.tsx
+  s_39b383e77dd983::t_48c0429389b3db 1-54
+src/app/appointments/page.tsx
+  s_39b383e77dd983::t_ceddd56430e228 1-43
+src/app/doctors/[id]/page.tsx
+  s_39b383e77dd983::t_d2b30722cce24c 1-64
+src/app/error.tsx
+  s_39b383e77dd983::t_63909ba6cf3059 1-13
+src/app/globals.css
+  s_39b383e77dd983::t_9cd50e89b9e760 1-539
+src/app/icon.svg
+  s_39b383e77dd983::t_681efde5ce0e86 1
+src/app/layout.tsx
+  s_39b383e77dd983::t_7f9265fc0ec3df 1-55
+src/app/login/page.tsx
+  s_39b383e77dd983::t_ee880492d6e62c 1-26
+src/app/not-found.tsx
+  s_39b383e77dd983::t_ad642f97d8a3c8 1-12
+src/app/page.tsx
+  s_39b383e77dd983::t_c7c396f7386bb8 1-51
+src/app/register/page.tsx
+  s_39b383e77dd983::t_c7fd31d71bd672 1-22
+src/app/schedule/page.tsx
+  s_39b383e77dd983::t_28c46e5d1fb130 1-44
+src/components/api.ts
+  s_39b383e77dd983::t_c912c5678f0ef5 1-18
+src/components/auth-forms.tsx
+  s_39b383e77dd983::t_739db3881bd720 1-77
+src/components/booking-form.tsx
+  s_39b383e77dd983::t_41b81e5577b9c9 1-116
+src/components/field.tsx
+  s_39b383e77dd983::t_ce9553f382ab2d 1-24
+src/components/hours-editor.tsx
+  s_39b383e77dd983::t_89ddab0db27020 1-101
+src/components/logout-button.tsx
+  s_39b383e77dd983::t_2025ca3619f45e 1-19
+src/components/pay.ts
+  s_39b383e77dd983::t_ec5c48d49bf90b 1-9
+src/components/visit-actions.tsx
+  s_39b383e77dd983::t_1430e79985e5b5 1-70
+src/components/visit.tsx
+  s_39b383e77dd983::t_8e977376b23db5 1-60
+src/instrumentation.ts
+  s_39b383e77dd983::t_a760f908aa0021 1-13
+src/lib/clock.ts
+  s_39b383e77dd983::t_b4085a1aedbb05 1-8
+src/lib/safe-path.ts
+  s_39b383e77dd983::t_a8de0f30662022 1-7
+src/proxy.ts
+  s_39b383e77dd983::t_542f92ab405515 1-33
+src/server/http.ts
+  s_39b383e77dd983::t_ccafad0a89be7c 49-50
+src/server/log.ts
+  s_39b383e77dd983::t_2e4ca5579071cd 6-7
+src/server/page.ts
+  s_39b383e77dd983::t_d556cae78e7e05 1-21
+tests/api/helpers.ts
+  s_39b383e77dd983::t_8376343eba9a93 62-65
+tests/api/requests.test.ts
+  s_39b383e77dd983::t_9ae3cfb00ad4db 106-108
+tests/unit/safe-path.test.ts
+  s_39b383e77dd983::t_db0cd090751f24 1-13
+tests/unit/time.test.ts
+  s_39b383e77dd983::t_138d4b79973bc0 2
+tsconfig.json
+  s_39b383e77dd983::t_40c3db0e378734 4-8,11-13,31-36,38-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "81cf2cf792505539319058b7ef2c7b6cef545fbc",
+  "prompts": {},
+  "sessions": {
+    "s_39b383e77dd983": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7bd943be-7fab-45c3-8a0b-db9d6b6aa540",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Boris Goshevski <94558903+RMXofficial@users.noreply.github.com>"
+    }
+  }
+}
