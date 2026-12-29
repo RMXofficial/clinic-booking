@@ -1,0 +1,121 @@
+.env.example
+  s_39b383e77dd983::t_d5af85fd5ebd73 1-22
+db/migrations/001_init.sql
+  s_39b383e77dd983::t_3995f6d57269c6 1-217
+fake-provider/server.ts
+  s_39b383e77dd983::t_cea57d6cec8291 1-166
+next.config.ts
+  s_39b383e77dd983::t_629edabb7505ef 1-9
+package-lock.json
+  s_39b383e77dd983::t_829ef0b347155a 1-3208
+package.json
+  s_39b383e77dd983::t_52c0b5ad723291 1-42
+scripts/admin.ts
+  s_39b383e77dd983::t_15622fe7c0ca3b 1-41
+scripts/backup.ts
+  s_39b383e77dd983::t_ba77238c1bb7d8 1-56
+scripts/local-postgres.ts
+  s_39b383e77dd983::t_51ea69998c456f 1-28
+scripts/migrate.ts
+  s_39b383e77dd983::t_1fcbbd7ce658f8 1-43
+scripts/restore.ts
+  s_39b383e77dd983::t_292a314793f567 1-56
+scripts/seed.ts
+  s_39b383e77dd983::t_992ac86d30726e 1-125
+scripts/stack.ts
+  s_39b383e77dd983::t_2c19e4248bb45a 1-68
+src/app/api/appointments/[id]/cancel/route.ts
+  s_39b383e77dd983::t_17c9819bf6c866 1-6
+src/app/api/appointments/[id]/payment/route.ts
+  s_39b383e77dd983::t_adb724deadff69 1-4
+src/app/api/appointments/[id]/route.ts
+  s_39b383e77dd983::t_5ba1a4a1a26f59 1-6
+src/app/api/appointments/route.ts
+  s_39b383e77dd983::t_53cf6540ef8781 1-15
+src/app/api/auth/login/route.ts
+  s_39b383e77dd983::t_3331f2bb73a357 1-8
+src/app/api/auth/logout/route.ts
+  s_39b383e77dd983::t_34ea1761dd8461 1-7
+src/app/api/auth/register/route.ts
+  s_39b383e77dd983::t_f3d37a3dbc80b8 1-8
+src/app/api/doctors/[id]/slots/route.ts
+  s_39b383e77dd983::t_7cb0a4a3cae893 1-12
+src/app/api/doctors/[id]/working-hours/route.ts
+  s_39b383e77dd983::t_ad2d8074981103 1-9
+src/app/api/doctors/route.ts
+  s_39b383e77dd983::t_9158e1393f08c0 1-4
+src/app/api/health/route.ts
+  s_39b383e77dd983::t_5027a6a712dddf 1-15
+src/app/api/me/route.ts
+  s_39b383e77dd983::t_8460e40010235b 1-4
+src/app/api/webhooks/payments/route.ts
+  s_39b383e77dd983::t_79fdfaedbb8080 1-6
+src/lib/money.ts
+  s_39b383e77dd983::t_9c87df9ec803be 1-2
+src/lib/schemas.ts
+  s_39b383e77dd983::t_670cf491fff6a6 1-59
+src/lib/time.ts
+  s_39b383e77dd983::t_64db0de4473163 1-96
+src/server/appointments.ts
+  s_39b383e77dd983::t_2eea32d26ccd5b 1-119
+src/server/auth.ts
+  s_39b383e77dd983::t_d2e2f39343eb9d 1-147
+src/server/config.ts
+  s_39b383e77dd983::t_60a19b509fae13 1-49
+src/server/db.ts
+  s_39b383e77dd983::t_28d40e8e525f08 1-77
+src/server/doctors.ts
+  s_39b383e77dd983::t_7fc1a5792c340d 1-92
+src/server/errors.ts
+  s_39b383e77dd983::t_cea2f00781c43e 1-16
+src/server/http.ts
+  s_39b383e77dd983::t_445745a1b2ab8b 1-140
+src/server/log.ts
+  s_39b383e77dd983::t_f03391ea3c4dbc 1-14
+src/server/password.ts
+  s_39b383e77dd983::t_7d345c2515e9fb 1-40
+src/server/payments.ts
+  s_39b383e77dd983::t_a0b0225927d1ab 1-123
+tests/api/access.test.ts
+  s_39b383e77dd983::t_e7aa31932ec1ce 1-176
+tests/api/auth.test.ts
+  s_39b383e77dd983::t_8e7fea8a52fb8b 1-129
+tests/api/backup.test.ts
+  s_39b383e77dd983::t_f8938248530899 1-65
+tests/api/booking.test.ts
+  s_39b383e77dd983::t_baca2db9909586 1-204
+tests/api/helpers.ts
+  s_39b383e77dd983::t_3dec430cc83f12 1-133
+tests/api/payments.test.ts
+  s_39b383e77dd983::t_3f210c600c4795 1-140
+tests/api/requests.test.ts
+  s_39b383e77dd983::t_fa419d27066abe 1-119
+tests/env.ts
+  s_39b383e77dd983::t_84c3de90c77c11 1-10
+tests/global-setup.ts
+  s_39b383e77dd983::t_8a559a16b160f3 1-18
+tests/unit/security.test.ts
+  s_39b383e77dd983::t_f88c53bd7e7b69 1-59
+tests/unit/time.test.ts
+  s_39b383e77dd983::t_cc784f412712b0 1-118
+tsconfig.json
+  s_39b383e77dd983::t_ee241374e05923 1-29
+vitest.config.ts
+  s_39b383e77dd983::t_2a0a9071185da3 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8d576861616e621f5dd113df109bec1e183d7689",
+  "prompts": {},
+  "sessions": {
+    "s_39b383e77dd983": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7bd943be-7fab-45c3-8a0b-db9d6b6aa540",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Boris Goshevski <94558903+RMXofficial@users.noreply.github.com>"
+    }
+  }
+}
